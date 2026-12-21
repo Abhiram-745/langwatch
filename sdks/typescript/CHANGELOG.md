@@ -1,5 +1,28 @@
 # Changelog
 
+## [2.7.0](https://github.com/langwatch/langwatch/compare/typescript-sdk@v2.6.0...typescript-sdk@v2.7.0) (2026-12-21)
+
+
+### Features
+
+* **sdk-typescript:** capture span input and output automatically on 2.x, and export the experiment errors from the root ([#10640](https://github.com/langwatch/langwatch/issues/10640)) ([62ce9d1](https://github.com/langwatch/langwatch/commit/62ce9d1333576eb4dbff4b1dd41c4a6cc89e47a4))
+
+
+### Bug Fixes
+
+* **coding-agent:** charge a subagent's work to the branch it declared ([#10707](https://github.com/langwatch/langwatch/issues/10707)) ([2bdd218](https://github.com/langwatch/langwatch/commit/2bdd2186e5d6944e4e1c811b2b4b8f188e7e24d3))
+* **coding-agent:** charge a subagent's work to the branch it declared ([#10828](https://github.com/langwatch/langwatch/issues/10828)) ([2bdd218](https://github.com/langwatch/langwatch/commit/2bdd2186e5d6944e4e1c811b2b4b8f188e7e24d3))
+* **coding-agent:** long sessions show in the Sessions list with their full cost, All time means all time, rush names reach the list ([#10364](https://github.com/langwatch/langwatch/issues/10364)) ([6a275a8](https://github.com/langwatch/langwatch/commit/6a275a8894c50941d4686969cc1d6a237f37458c))
+* **coding-agent:** long sessions show in the Sessions list with their full cost, All time means all time, rush names reach the list ([#10826](https://github.com/langwatch/langwatch/issues/10826)) ([6a275a8](https://github.com/langwatch/langwatch/commit/6a275a8894c50941d4686969cc1d6a237f37458c))
+* **evaluation:** evaluate calls survive deploys and slow judges, guardrails run a fixed monitor ([#10787](https://github.com/langwatch/langwatch/issues/10787)) ([1c1dc23](https://github.com/langwatch/langwatch/commit/1c1dc230a8bf3fd02f75b6ea6e7f513eb90ed205))
+* **evaluation:** evaluate calls survive deploys and slow judges, guardrails run a fixed monitor ([#10833](https://github.com/langwatch/langwatch/issues/10833)) ([1c1dc23](https://github.com/langwatch/langwatch/commit/1c1dc230a8bf3fd02f75b6ea6e7f513eb90ed205))
+* **sdk-typescript:** attribute each context declaration to the Bash call that ran it ([#10840](https://github.com/langwatch/langwatch/issues/10840)) ([91a0705](https://github.com/langwatch/langwatch/commit/91a0705f2229fb2caf04bc524219ee25f6da421d))
+* **sdk-typescript:** attribute each context declaration to the Bash call that ran it ([#10847](https://github.com/langwatch/langwatch/issues/10847)) ([91a0705](https://github.com/langwatch/langwatch/commit/91a0705f2229fb2caf04bc524219ee25f6da421d))
+* **staff-access:** a running copy stops when access goes off or its operator loses the grant ([#10222](https://github.com/langwatch/langwatch/issues/10222)) ([39a9ea3](https://github.com/langwatch/langwatch/commit/39a9ea38ad4b63d78aa45eb771672603753863d6))
+* **staff-access:** a running copy stops when access goes off or its operator loses the grant ([#10825](https://github.com/langwatch/langwatch/issues/10825)) ([39a9ea3](https://github.com/langwatch/langwatch/commit/39a9ea38ad4b63d78aa45eb771672603753863d6))
+* **suite:** warn when a run plan attaches an evaluator its suite already maps differently ([#10777](https://github.com/langwatch/langwatch/issues/10777)) ([03335c1](https://github.com/langwatch/langwatch/commit/03335c12341d1acd16b7b7c6f00a9fa43ee3c139))
+* **suite:** warn when a run plan attaches an evaluator its suite already maps differently ([#10827](https://github.com/langwatch/langwatch/issues/10827)) ([03335c1](https://github.com/langwatch/langwatch/commit/03335c12341d1acd16b7b7c6f00a9fa43ee3c139))
+
 ## [2.6.0](https://github.com/langwatch/langwatch/compare/typescript-sdk@v2.5.0...typescript-sdk@v2.6.0) (2026-12-06)
 
 
