@@ -9,7 +9,10 @@ import {
 } from "@langwatch/model-provider-contract";
 import { describe, expect, it } from "vitest";
 
+import { UnavailableModelProviderCredentialProbeService } from "../../features/credential-probe/services/unavailable-model-provider-credential-probe.service.ts";
 import { ModelProviderExecutionService } from "../model-provider-execution.service.ts";
+import { RegistryModelProviderCatalogService } from "../registry-model-provider-catalog.service.ts";
+import { UnmanagedModelProviderGatewayService } from "../unmanaged-model-provider-gateway.service.ts";
 
 function executionWith(providers: Record<string, unknown>, rowById?: unknown) {
   return ModelProviderExecutionService.create({
@@ -21,13 +24,12 @@ function executionWith(providers: Record<string, unknown>, rowById?: unknown) {
       },
       findRowServingModel: async () => null,
     },
-    catalog: {
-      prepareExecution: async ({ parameters }: { parameters: Record<string, unknown> }) =>
-        parameters,
-      pickExecutionDefinition: () => null,
-      pickExecutionValue: () => null,
-      pickStoredExecutionValue: () => null,
-    },
+    catalog: RegistryModelProviderCatalogService.create({
+      managed: UnmanagedModelProviderGatewayService.create(),
+      probe: UnavailableModelProviderCredentialProbeService.create(),
+      systemProviderEnvironment: {},
+      isSaas: false,
+    }),
   } as never);
 }
 
@@ -147,6 +149,51 @@ describe("ModelProviderExecutionService.prepare", () => {
 
       const prepared = await prepare(service, "openai/gpt-5-mini");
       expect(prepared.model).toBe("openai/gpt-5-mini");
+    });
+  });
+
+  describe("given a Mistral row", () => {
+    const customUrl = "https://proxy.example.com/custom/";
+    const mistral = {
+      provider: "mistral",
+      enabled: true,
+      models: ["mistral-5-nano"],
+      customKeys: { MISTRAL_API_KEY: "key" },
+    };
+
+    it("defaults api_base to the EU endpoint without a stored base URL", async () => {
+      const service = executionWith({ mistral });
+
+      const prepared = await prepare(service, "mistral/mistral-5-nano");
+
+      expect(prepared.api_base).toBe("https://api.eu.mistral.ai/v1");
+    });
+
+    it("defaults api_base to the EU endpoint when both base URLs are empty", async () => {
+      const customKeys = { ...mistral.customKeys, MISTRAL_BASE_URL: "", base_url: "" };
+      const service = executionWith({ mistral: { ...mistral, customKeys } });
+
+      const prepared = await prepare(service, "mistral/mistral-5-nano");
+
+      expect(prepared.api_base).toBe("https://api.eu.mistral.ai/v1");
+    });
+
+    it("preserves base_url when MISTRAL_BASE_URL is empty", async () => {
+      const customKeys = { ...mistral.customKeys, MISTRAL_BASE_URL: "", base_url: customUrl };
+      const service = executionWith({ mistral: { ...mistral, customKeys } });
+
+      const prepared = await prepare(service, "mistral/mistral-5-nano");
+
+      expect(prepared.api_base).toBe(customUrl);
+    });
+
+    it.each(["MISTRAL_BASE_URL", "base_url"])("preserves %s as api_base", async (key) => {
+      const customKeys = { ...mistral.customKeys, [key]: customUrl };
+      const service = executionWith({ mistral: { ...mistral, customKeys } });
+
+      const prepared = await prepare(service, "mistral/mistral-5-nano");
+
+      expect(prepared.api_base).toBe(customUrl);
     });
   });
 

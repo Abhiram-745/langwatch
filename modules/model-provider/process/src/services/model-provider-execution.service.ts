@@ -16,6 +16,7 @@ import {
   type ModelProviderExecutionPrepareInput,
 } from "@langwatch/model-provider-contract";
 
+import { providerDefaultBaseUrls } from "../rules/model-provider-probe-targets.rules.ts";
 import type { ModelProviderQueryService } from "./model-provider-query.service.ts";
 import type { ModelProviderCatalog } from "./registry-model-provider-catalog.service.ts";
 
@@ -158,9 +159,15 @@ export class ModelProviderExecutionService {
     }
 
     // The generic `base_url` key is the gateway wire's own fallback (gateway-config-wire.rules.ts).
+    const providerEndpoint = definition?.endpointKey
+      ? this.executionValue(provider, definition.endpointKey)
+      : null;
     const endpoint =
-      (definition?.endpointKey ? this.executionValue(provider, definition.endpointKey) : null) ??
-      this.storedExecutionValue(provider, "base_url");
+      provider.provider === "mistral"
+        ? providerEndpoint ||
+          this.storedExecutionValue(provider, "base_url") ||
+          providerDefaultBaseUrls.mistral
+        : providerEndpoint ?? this.storedExecutionValue(provider, "base_url");
     if (!endpoint) {
       return;
     }
