@@ -309,8 +309,8 @@ def _prepare_data(
 
     span_ctx = get_current_span().get_span_context()
     if span_ctx and span_ctx.is_valid:
-        trace_data["trace_id"] = format(span_ctx.trace_id, "x")
-        trace_data["span_id"] = format(span_ctx.span_id, "x")
+        trace_data["trace_id"] = format(span_ctx.trace_id, "032x")
+        trace_data["span_id"] = format(span_ctx.span_id, "016x")
 
     dataDict: Dict[str, Any] = {
         **trace_data,
@@ -336,7 +336,7 @@ def _prepare_data(
                 None
                 if client and client.disable_sending
                 else (
-                    format(span_ctx.trace_id, "x")
+                    format(span_ctx.trace_id, "032x")
                     if span_ctx and span_ctx.is_valid
                     else None
                 )
@@ -345,7 +345,7 @@ def _prepare_data(
                 None
                 if client and client.disable_sending
                 else (
-                    format(span_ctx.span_id, "x")
+                    format(span_ctx.span_id, "016x")
                     if span_ctx and span_ctx.is_valid
                     else None
                 )
