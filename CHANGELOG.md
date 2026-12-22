@@ -47,7 +47,6 @@
 
 ### Bug Fixes
 
-* **aigateway:** take the fake control plane down before the revoke event in the concurrent revoke test ([70f585b](https://github.com/langwatch/langwatch/commit/70f585b813d1156d8b83edba6a69b092f1f59340))
 * **aigateway:** take the fake control plane down before the revoke in the concurrent revoke test ([#10753](https://github.com/langwatch/langwatch/issues/10753)) ([70f585b](https://github.com/langwatch/langwatch/commit/70f585b813d1156d8b83edba6a69b092f1f59340))
 * **analytics:** count a conversation-level monitor's latest result per conversation in its charts ([#10778](https://github.com/langwatch/langwatch/issues/10778)) ([0e4ed66](https://github.com/langwatch/langwatch/commit/0e4ed66cb8747a4160b1c3f428006597101944a2))
 * **analytics:** make evaluation charts match the results they summarise ([#10771](https://github.com/langwatch/langwatch/issues/10771)) ([ac5123c](https://github.com/langwatch/langwatch/commit/ac5123c892a017cd4c3d188404cd1acc38c7f4e7))
@@ -64,7 +63,6 @@
 * **data-privacy:** send a trace's short spans to the PII model in one call ([#10793](https://github.com/langwatch/langwatch/issues/10793)) ([ff491db](https://github.com/langwatch/langwatch/commit/ff491db5b2a7549094c975ab878b7ad851d40e54))
 * **data-privacy:** unite kept line answers in one Redis script, so racing writers keep every name ([#10796](https://github.com/langwatch/langwatch/issues/10796)) ([953b5eb](https://github.com/langwatch/langwatch/commit/953b5eb3ee6b320162be77ee7df177c17f8201fa))
 * **dataset:** a redelivered add-to-dataset writes each row once on every dataset layout ([#10773](https://github.com/langwatch/langwatch/issues/10773)) ([d9e3f75](https://github.com/langwatch/langwatch/commit/d9e3f75bf0f90d0497af3128b24826ccbf353fa4))
-* **evaluation:** a failing judge provider hands the run back to the queue instead of holding its slot ([18fd07c](https://github.com/langwatch/langwatch/commit/18fd07c2351ee59c680495fdfdaa5ff9a358786e))
 * **evaluation:** a failing judge provider no longer holds the queue slots trace ingestion shares ([#10718](https://github.com/langwatch/langwatch/issues/10718)) ([18fd07c](https://github.com/langwatch/langwatch/commit/18fd07c2351ee59c680495fdfdaa5ff9a358786e))
 * **evaluation:** a metadata precondition decides the preview and the run the same way ([#10789](https://github.com/langwatch/langwatch/issues/10789)) ([4e5acea](https://github.com/langwatch/langwatch/commit/4e5aceadfaf959a64304956a475bc50717f30f32))
 * **evaluation:** a thread-level evaluation runs once, the idle window after the thread's last trace ([#10767](https://github.com/langwatch/langwatch/issues/10767)) ([917ca5b](https://github.com/langwatch/langwatch/commit/917ca5bd5df4a9723dd8939f817d5aed4e0b6acd))
@@ -112,13 +110,11 @@
 * **scenario:** cut an over-long child output line in linear time ([#10761](https://github.com/langwatch/langwatch/issues/10761)) ([5ee549e](https://github.com/langwatch/langwatch/commit/5ee549e8d5ee8683f32f66fabf45f4e30f7004cc))
 * **sdk-typescript:** attribute each context declaration to the Bash call that ran it ([#10840](https://github.com/langwatch/langwatch/issues/10840)) ([8331160](https://github.com/langwatch/langwatch/commit/8331160b4830aea5f688301012d2844809036925))
 * **security:** bump vite in the langy dogfood lockfile (GHSA-p4f5-76q4-ffq7) ([#10850](https://github.com/langwatch/langwatch/issues/10850)) ([16924a3](https://github.com/langwatch/langwatch/commit/16924a35b3f846c6d9f3d0e398abac66965c5bfe))
-* **security:** bump vite in the langy dogfood lockfile past GHSA-p4f5-76q4-ffq7 ([16924a3](https://github.com/langwatch/langwatch/commit/16924a35b3f846c6d9f3d0e398abac66965c5bfe))
 * **security:** fix 4 urllib3 advisories (urllib3 2.8.1) ([#10649](https://github.com/langwatch/langwatch/issues/10649)) ([7c3f14b](https://github.com/langwatch/langwatch/commit/7c3f14b3e1c63d38f9e3cf2ba0fbc30f3c7ad06d))
 * **security:** fix 8 advisories (@opentelemetry/core, sanitize-html, launder) ([#10695](https://github.com/langwatch/langwatch/issues/10695)) ([d339a85](https://github.com/langwatch/langwatch/commit/d339a8566747f09e326b6ddd22f7b02c595db7aa))
 * **security:** fix CVE-2026-137194, CVE-2026-137193, CVE-2026-137192 (protobufjs) ([#10433](https://github.com/langwatch/langwatch/issues/10433)) ([aef800c](https://github.com/langwatch/langwatch/commit/aef800caa59c6eb36fc7d4184df7db9e56aea401))
 * **security:** fix CVE-2026-137201 (semver) ([#10665](https://github.com/langwatch/langwatch/issues/10665)) ([e76199b](https://github.com/langwatch/langwatch/commit/e76199b61e7aa2d04c7c8e93827ae165f195b6da))
 * **security:** fix GHSA-49PP-H3PG-V763, GHSA-FJHJ-HVGG-J937 (go otel exporters) ([#10291](https://github.com/langwatch/langwatch/issues/10291)) ([10278f5](https://github.com/langwatch/langwatch/commit/10278f50fdcfc23361c2f7cc601405399ee0d783))
-* **security:** fix GHSA-773W-M6CF-WW8G, GHSA-C66R-83J7-MW2J, GHSA-W6CG-JJ4J-V96R and 6 more (opentelemetry core, sanitize-html, launder) ([d339a85](https://github.com/langwatch/langwatch/commit/d339a8566747f09e326b6ddd22f7b02c595db7aa))
 * **security:** raise litellm floor to 1.112.2 (GHSA-MR5R-2FFJ-28WP) ([#10418](https://github.com/langwatch/langwatch/issues/10418)) ([0ced6a0](https://github.com/langwatch/langwatch/commit/0ced6a0bc4a46d8253ff0c8d94718f49cca9a874))
 * **security:** sprint fixes for 100 advisories (litellm, tar, mysql2, pydantic, go-jose) ([#10725](https://github.com/langwatch/langwatch/issues/10725)) ([c390bbf](https://github.com/langwatch/langwatch/commit/c390bbf2961d82f6077b97bd0ca3f16d84c2760b))
 * **skills:** diagnose each failing item from its trace before any change ([#10656](https://github.com/langwatch/langwatch/issues/10656)) ([284383a](https://github.com/langwatch/langwatch/commit/284383a6ede5305d84aff0770ed3c0c829da2e34))
